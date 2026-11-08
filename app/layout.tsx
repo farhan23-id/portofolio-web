@@ -7,11 +7,10 @@ import Footer from '@/components/layout/Footer';
 
 const funnelDisplay = Funnel_Display({
   subsets: ['latin'],
-  variable: '--font-funnel', // Variabel CSS untuk Tailwind
+  variable: '--font-funnel',
   display: 'swap',
 });
 
-// 2. Inisialisasi Archivo (jika dibutuhkan sebagai utilitas/cadangan)
 const archivo = Archivo({
   subsets: ['latin'],
   variable: '--font-archivo',
@@ -27,9 +26,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${funnelDisplay.variable} ${archivo.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} ${archivo.variable} h-full antialiased scrollbar-gutter-stable`}
     >
-      <body className="min-h-full w-full mx-auto flex flex-col items-center px-6">
+      <body className="flex min-h-dvh w-full flex-col bg-canvas text-ink">
         <Navbar />
         <SmoothScroll>{children}</SmoothScroll>
         <Footer />

@@ -38,8 +38,8 @@ function Footer() {
             <Image
               src="/icons/Logo.svg"
               alt="Logo"
-              width={750}
-              height={750}
+              width={605}
+              height={118}
               loading="eager"
               className="invert brightness-0"
             />
