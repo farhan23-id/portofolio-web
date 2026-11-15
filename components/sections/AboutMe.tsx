@@ -10,9 +10,9 @@ const TEXT =
 
 const WORDS = TEXT.split(' ');
 
-const GRAY = '#9ca3af';
-const RED = '#d12424'; // = --color-accent
-const BLACK = '#0a0a0a'; // = --color-ink
+const GRAY = 'var(--color-muted)'; // sesuaikan dengan token abu-abumu
+const RED = 'var(--color-accent)';
+const BLACK = 'var(--color-ink)';
 
 // efek selesai di 85% scroll, sisanya teks tetap hitam sebelum section lepas
 const END_AT = 0.85;
@@ -50,8 +50,8 @@ function Word({
       }}
       transition={
         active
-          ? { duration: 0.7, times: [0, 0.35, 1], ease: 'easeOut' } // abu → merah → hitam
-          : { duration: 0.25, ease: 'easeOut' } // hitam → abu langsung
+          ? { duration: 0.7, times: [0, 0.35, 1], ease: 'easeOut' }
+          : { duration: 0.25, ease: 'easeOut' } 
       }
     >
       {children}{' '}
@@ -94,6 +94,7 @@ function Marquee({
                 alt={isCopy || i >= items.length ? '' : item.alt}
                 width={160}
                 height={32}
+                style={{ width: 'auto' }}
                 className="h-[calc(32*var(--px))] w-auto shrink-0 opacity-55 transition-opacity duration-300 hover:opacity-100"
               />
             ))}

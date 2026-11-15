@@ -83,7 +83,7 @@ function Footer() {
         </div>
 
         <div className="border-t border-white/20 pt-4 text-label text-night-muted">
-          © {new Date().getFullYear()} Farhan Risdianto. All rights reserved.
+          © 2026 Farhan Risdianto. All rights reserved.
         </div>
       </div>
     </footer>

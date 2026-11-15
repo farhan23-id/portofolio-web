@@ -29,18 +29,18 @@
   /* warna */
   --color-background: var(--background);
   --color-canvas: var(--background);
-  --color-ink: #0a0a0a; /* sama dengan --wave-lit referensi */
-  --color-accent: #d12424; /* sama dengan --wave-flash referensi */
-  --color-muted: #6b6b6b; /* tebakan */
-  --color-chip: #0a0a0a; /* tebakan */
-  --color-rule: #918e89; /* tebakan */
+  --color-ink: #0a0a0a; 
+  --color-accent: #d12424; 
+  --color-muted: #6b6b6b;
+  --color-chip: #0a0a0a;
+  --color-rule: #918e89;
   --color-night: #0d0d0b; /* untuk Skillset & Contact */
   --color-night-muted: #8a8a85;
   --color-night-body: #c9c8c3;
 
   /* layout */
   --container-canvas: 86.5rem;
-  --spacing-margin: 3rem; /* sama dengan padding horizontal Navbar */
+  --spacing-margin: 3rem;
 
   /* tipografi */
   --text-display: clamp(2.25rem, 6.944vw, 6.25rem);
@@ -55,7 +55,6 @@
   --text-project: clamp(1.75rem, 3.5vw, 3.75rem);
   --text-subhead: clamp(1.5rem, 2.4vw, 2.5rem);
 
-  /* font (nama variabel next/font diberi akhiran -next agar tidak bentrok) */
   --font-funnel: var(--font-funnel-next), 'Helvetica Neue', Arial, sans-serif;
   --font-archivo: var(--font-archivo-next), 'Helvetica Neue', Arial, sans-serif;
 
@@ -67,7 +66,6 @@ html {
   scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  /* scroll-behavior: smooth dihapus, smooth scroll ditangani Lenis */
 }
 
 body {

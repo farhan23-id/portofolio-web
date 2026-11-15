@@ -17,7 +17,7 @@ export type ContactState = {
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name').max(100),
-  email: z.string().trim().email('Please enter a valid email').max(200),
+  email: z.email('Please enter a valid email').max(200),
   reason: z.enum(REASONS),
   message: z
     .string()

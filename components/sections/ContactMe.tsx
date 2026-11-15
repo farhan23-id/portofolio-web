@@ -4,8 +4,7 @@ import { useActionState } from 'react';
 import { sendContact } from '@/app/actions/contact';
 import { REASONS, type ContactState } from '@/lib/contact';
 
-// TODO: GANTI dengan emailmu
-const EMAIL = 'emailmu@domain.com';
+const EMAIL = 'farhanrisdianto23@gamil.com';
 
 const initialState: ContactState = { status: 'idle', message: '' };
 
@@ -24,7 +23,7 @@ function ContactMe() {
   return (
     <section
       id="contact"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden py-4 sm:py-16 lg:py-[7svh]"
+      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden py-4 sm:py-16 lg:py-[7svh]"
     >
       {/* TODO: GANTI placeholder ini dengan background langit milikmu, misalnya:
           <video autoPlay loop muted playsInline poster="/images/form-sky.webp"
@@ -44,7 +43,6 @@ function ContactMe() {
             (LEAVE YOUR DETAILS)
           </span>
 
-          {/* TODO: ubah judul sesuai seleramu */}
           <h2 className="pt-3 text-section font-medium text-canvas uppercase sm:pt-8 lg:pt-[calc(16*var(--px))] lg:text-[calc(68*var(--px))]">
             Let&apos;s talk
           </h2>
@@ -53,7 +51,7 @@ function ContactMe() {
             <span className="text-body text-night-muted">Or just write:</span>
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex items-center border-b border-white/30 pb-[calc(2*var(--px))] text-body text-canvas transition-colors duration-300 hover:border-white sm:text-body-lg [@media(pointer:coarse)]:min-h-[calc(48*var(--px))]"
+              className="inline-flex items-center border-b border-white/30 pb-[calc(2*var(--px))] text-body text-canvas transition-colors duration-300 hover:border-white sm:text-body-lg pointer-coarse:min-h-[calc(48*var(--px))]"
             >
               {EMAIL}
             </a>
@@ -187,7 +185,7 @@ function ContactMe() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="group/btn inline-flex w-fit shrink-0 items-center gap-3 border border-white bg-white px-[calc(15*var(--px))] py-[calc(9*var(--px))] text-body leading-[1.5] font-medium whitespace-nowrap text-night transition-[background-color,color,border-color] duration-300 hover:bg-transparent hover:text-white disabled:cursor-not-allowed disabled:opacity-60 [@media(pointer:coarse)]:min-h-[calc(48*var(--px))]"
+                className="group/btn inline-flex w-fit shrink-0 items-center gap-3 border border-white bg-white px-[calc(15*var(--px))] py-[calc(9*var(--px))] text-body leading-normal font-medium whitespace-nowrap text-night transition-[background-color,color,border-color] duration-300 hover:bg-transparent hover:text-white disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:min-h-[calc(48*var(--px))]"
               >
                 {isPending ? 'Sending…' : 'Send Details'}
                 <svg
@@ -210,7 +208,7 @@ function ContactMe() {
                     : state.status === 'success'
                       ? 'text-canvas'
                       : 'text-night-muted'
-                }`}
+                }}`}
               >
                 {state.message ||
                   'No spam. A real reply, usually the same day.'}
