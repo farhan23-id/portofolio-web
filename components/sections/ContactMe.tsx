@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import { sendContact } from '@/app/actions/contact';
 import { REASONS, type ContactState } from '@/lib/contact';
 
-const EMAIL = 'farhanrisdianto23@gamil.com';
+const EMAIL = 'farhanrisdianto23@gmaill.com';
 
 const initialState: ContactState = { status: 'idle', message: '' };
 

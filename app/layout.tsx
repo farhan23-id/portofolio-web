@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Funnel_Display, Archivo } from 'next/font/google';
 import './globals.css';
-import SmoothScroll from '@/components/SmoothScroll';
+import SmoothScroll from '@/components/ui/SmoothScroll';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import TransitionProvider from '@/components/transition/TransitionProvider';
 
 const funnelDisplay = Funnel_Display({
   subsets: ['latin'],
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${funnelDisplay.variable} ${archivo.variable} h-full antialiased scrollbar-gutter-stable`}
     >
       <body className="flex min-h-dvh w-full flex-col bg-canvas text-ink">
-        <Navbar />
-        <SmoothScroll>{children}</SmoothScroll>
-        <Footer />
+        <TransitionProvider>
+          <Navbar />
+          <SmoothScroll>{children}</SmoothScroll>
+          <Footer />
+        </TransitionProvider>
       </body>
     </html>
   );

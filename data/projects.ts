@@ -1,26 +1,58 @@
-export const projects = [
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  role: string;
+  stack: string;
+  year: string;
+  team: string;
+  image: string;
+  href?: boolean;
+};
+
+export const PROJECTS: Project[] = [
   {
-    slug: "ruang",
-    title: "RUANG",
-    category: "E-commerce",
-    year: "2026",
-    stack: ["Next.js", "Express", "Prisma", "PostgreSQL", "Midtrans"],
-    summary: "Toko online dengan admin page dan pembayaran Midtrans.",
+    slug: 'project-one',
+    title: 'Project One',
+    category: 'Fullstack',
+    role: 'Fullstack Developer',
+    stack: 'Next.js · Express',
+    year: '2026',
+    team: 'Solo',
+    image: '/images/projects/project-one.jpg',
+    href: true,
   },
   {
-    slug: "youtube-clone",
-    title: "YouTube Clone",
-    category: "Fullstack",
-    year: "2026",
-    stack: ["Next.js", "Express"],
-    summary: "Aplikasi video streaming fullstack, frontend dan backend di repo terpisah.",
+    slug: 'project-two',
+    title: 'Project Two',
+    category: 'Fullstack',
+    role: 'Fullstack Developer',
+    stack: 'Next.js · Prisma',
+    year: '2026',
+    team: 'Solo',
+    image: '/images/projects/project-two.jpg',
+    href: true,
   },
   {
-    slug: "course-api",
-    title: "Course API",
-    category: "Backend",
-    year: "2026",
-    stack: ["Express", "TypeScript", "Prisma"],
-    summary: "REST API dengan auth, CRUD user dan course, serta middleware.",
+    slug: 'project-three',
+    title: 'Project Three',
+    category: 'Web App',
+    role: 'Frontend Developer',
+    stack: 'React',
+    year: '2025',
+    team: 'Team',
+    image: '/images/projects/project-three.jpg',
+    href: true,
+  },
+  {
+    slug: 'project-four',
+    title: 'Project Four',
+    category: 'Backend',
+    role: 'Backend Developer',
+    stack: 'Express · PostgreSQL',
+    year: '2025',
+    team: 'Solo',
+    image: '/images/projects/project-four.jpg',
+    href: true,
   },
 ];
