@@ -1,10 +1,12 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useEffect, useRef, useActionState } from 'react';
+import { toast } from 'sonner';
+
 import { sendContact } from '@/app/actions/contact';
 import { REASONS, type ContactState } from '@/lib/contact';
 
-const EMAIL = 'farhanrisdianto23@gmaill.com';
+const EMAIL = 'farhanrisdianto23@gmail.com';
 
 const initialState: ContactState = { status: 'idle', message: '' };
 
@@ -20,18 +22,42 @@ function ContactMe() {
   const border = (hasError: boolean) =>
     hasError ? 'border-red-400' : 'border-white/25';
 
+  // Tampilkan toast setiap kali server membalas (sukses atau gagal)
+  useEffect(() => {
+    if (state.status === 'success') {
+      toast.success('Message sent', { description: state.message });
+    } else if (state.status === 'error') {
+      toast.error('Message not sent', { description: state.message });
+    }
+  }, [state]);
+
+  // Cadangan supaya autoplay tetap jalan walau atribut muted terlambat terpasang
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => {
+      // diblokir browser (misalnya mode hemat daya), poster tetap tampil
+    });
+  }, []);
+
   return (
     <section
       id="contact"
-      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden py-4 sm:py-16 lg:py-[7svh]"
+      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden bg-[#cfd8e3] py-4 sm:py-16 lg:py-[7svh]"
     >
-      {/* TODO: GANTI placeholder ini dengan background langit milikmu, misalnya:
-          <video autoPlay loop muted playsInline poster="/images/form-sky.webp"
-            className="absolute inset-0 h-full w-full object-cover">
-            <source src="/video/form-sky.mp4" type="video/mp4" />
-          </video>
-          atau cukup <Image fill className="object-cover" /> */}
-      <div aria-hidden className="absolute inset-0 bg-[#cfd8e3]" />
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/images/form-sky.webp"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/video/NightSky.mp4" type="video/mp4" />
+      </video>
 
       <div className="relative mx-auto w-full max-w-canvas px-6 sm:px-10 lg:px-margin">
         <div
@@ -200,18 +226,8 @@ function ContactMe() {
                 </svg>
               </button>
 
-              <p
-                aria-live="polite"
-                className={`text-label ${
-                  state.status === 'error'
-                    ? 'text-red-400'
-                    : state.status === 'success'
-                      ? 'text-canvas'
-                      : 'text-night-muted'
-                }}`}
-              >
-                {state.message ||
-                  'No spam. A real reply, usually the same day.'}
+              <p className="text-label text-night-muted">
+                No spam. A real reply, usually the same day.
               </p>
             </div>
           </form>
