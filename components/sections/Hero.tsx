@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-const skills = ['React', 'NextJs', 'ExpressJs', 'Docker', 'Git'];
+const skills = ['Front-end', 'Back-end', 'Fullstack developer'];
 
 // delay animasi masuk bertahap, dibaca oleh utility animate-hero-in
 const delay = (ms: number) => ({ '--h3d': `${ms}ms` }) as CSSProperties;
