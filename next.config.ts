@@ -1,8 +1,10 @@
 import type { NextConfig } from 'next';
+import { DANGEROUSLY_runPendingImmediatesAfterCurrentTask } from 'next/dist/server/node-environment-extensions/fast-set-immediate.external';
 
 const nextConfig: NextConfig = {
   /* config options here */
   devIndicators: false,
+  images: { dangerouslyAllowSVG: true },
   experimental: {
     agentFeedback: true,
   },

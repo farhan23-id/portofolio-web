@@ -32,7 +32,8 @@ function Navbar() {
           <Image
             src="/icons/Logo.svg"
             alt="FARHAN.DEV"
-            fill
+            width={605}
+            height={64}
             loading="eager"
             className="cursor-pointer object-contain object-left"
           />
