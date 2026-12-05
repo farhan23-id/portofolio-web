@@ -17,19 +17,17 @@ export default function ProjectRow({
 }: Readonly<Props>) {
   return (
     <li
+      // Hover dan fokus (dari elemen anak mana pun) mengaktifkan baris.
+      // Handler ini hanya pelengkap: elemen interaktifnya adalah <button> di judul.
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
       className={`lg:relative lg:flex lg:flex-1 lg:flex-col lg:overflow-hidden lg:transition-[min-height] lg:duration-500 motion-reduce:lg:transition-none ${
         isActive
           ? 'lg:min-h-[calc(270*var(--px))]'
           : 'lg:min-h-[calc(112*var(--px))]'
       }`}
     >
-      <div
-        tabIndex={0}
-        onMouseEnter={onActivate}
-        onFocus={onActivate}
-        onClick={onActivate}
-        className="group block py-8 outline-none lg:py-[calc(24*var(--px))]"
-      >
+      <div className="py-8 lg:py-[calc(24*var(--px))]">
         <div className="grid grid-cols-1 items-start lg:grid-cols-[1fr_calc(330*var(--px))] lg:gap-x-10">
           {/* JUDUL + TOMBOL */}
           <div className="min-w-0">
@@ -39,14 +37,23 @@ export default function ProjectRow({
                   isActive ? 'text-accent' : 'text-ink lg:opacity-45'
                 }`}
               >
-                {p.title}
+                {/* Button native: bisa di-tab, Enter/Space, klik mouse, dan tap.
+                    Pseudo-element after meregangkan area klik ke seluruh baris (desktop). */}
+                <button
+                  type="button"
+                  onClick={onActivate}
+                  aria-expanded={isActive}
+                  className="cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:after:absolute lg:after:inset-0"
+                >
+                  {p.title}
+                </button>
               </h3>
 
               {p.href && (
                 <Link
                   href={`/projects/${p.slug}`}
                   onClick={(e) => onJump(e, p.slug)}
-                  className={`group/btn inline-flex shrink-0 items-center gap-3 border px-[calc(15*var(--px))] py-[calc(9*var(--px))] text-body leading-normal font-medium text-ink transition-[background-color,color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-white pointer-coarse:min-h-[calc(48*var(--px))] ${
+                  className={`group/btn inline-flex shrink-0 items-center gap-3 border px-[calc(15*var(--px))] py-[calc(9*var(--px))] text-body leading-normal font-medium text-ink transition-[background-color,color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent pointer-coarse:min-h-[calc(48*var(--px))] lg:relative lg:z-10 ${
                     isActive ? 'border-ink' : 'border-ink/25 lg:opacity-45'
                   }`}
                 >
@@ -72,7 +79,7 @@ export default function ProjectRow({
               isActive ? 'opacity-100' : 'lg:opacity-0'
             }`}
           >
-            <div className="group/cover relative mt-6 aspect-16/10 w-full overflow-hidden lg:mt-0 lg:aspect-3/2 lg:w-[calc(330*var(--px))]">
+            <div className="group/cover relative mt-6 aspect-16/10 w-full overflow-hidden lg:z-10 lg:mt-0 lg:aspect-3/2 lg:w-[calc(330*var(--px))]">
               {/* TODO: ganti placeholder dengan <Image src={p.image} ... /> */}
               <div className="absolute inset-0 grid place-items-center bg-ink/10">
                 <span className="text-label uppercase text-muted">Image</span>

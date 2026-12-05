@@ -72,7 +72,7 @@ function Marquee({
   return (
     <div className="h-[calc(32*var(--px))] overflow-hidden">
       <div
-        className="animate-marquee flex h-full w-max items-center hover:[animation-play-state:paused] motion-reduce:animate-none"
+        className="animate-marquee flex h-full w-max items-center hover:paused motion-reduce:animate-none"
         style={
           {
             '--marquee-duration': `${duration}s`,

@@ -27,7 +27,7 @@
 
 :root {
   --px: clamp(1px, 0.825 * min(100vw / 1728, 100vh / 680), 1.32px);
-  --background: oklch(1 0 0);
+  --background: #f0efeb;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
