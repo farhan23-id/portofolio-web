@@ -7,6 +7,8 @@ import Footer from '@/components/layout/Footer';
 import TransitionProvider from '@/components/transition/TransitionProvider';
 import { cn } from '@/lib/utils';
 import { Toaster } from 'sonner';
+// import Loader from '@/components/transition/Loader';
+import Loader2 from '@/components/transition/Loader2';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -40,8 +42,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         'font-sans',
         geist.variable
       )}
+      suppressHydrationWarning
     >
       <body className="flex min-h-dvh w-full flex-col bg-canvas text-ink">
+        <Loader2 />
         <TransitionProvider>
           <Navbar />
           <SmoothScroll>{children}</SmoothScroll>

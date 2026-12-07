@@ -295,3 +295,17 @@ html:has([data-menu-overlay]) {
     transition: none;
   }
 }
+
+/* Loader: kunci scroll, tahan animasi hero sampai loader selesai */
+html[data-loader='active'],
+html[data-loader='active'] body {
+  overflow: hidden;
+}
+
+html[data-loader='active'] .animate-hero-in {
+  animation-play-state: paused;
+}
+
+html[data-loader='skip'] [data-loader-root] {
+  display: none;
+}
