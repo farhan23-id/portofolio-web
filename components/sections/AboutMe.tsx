@@ -94,7 +94,7 @@ function Marquee({
                 alt={isCopy || i >= items.length ? '' : item.alt}
                 width={160}
                 height={32}
-                style={{ width: 'auto', height: 'auto' }}
+                style={{ width: 'auto' }}
                 className="h-[calc(32*var(--px))] w-auto shrink-0 opacity-55 transition-opacity duration-300 hover:opacity-100"
               />
             ))}

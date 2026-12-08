@@ -53,7 +53,6 @@ function ContactMe() {
         loop
         muted
         playsInline
-        poster="/images/form-sky.webp"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src="/video/NightSky.mp4" type="video/mp4" />
